@@ -236,7 +236,7 @@ function hud(){TG=S.total;$("sc").textContent=S.total/10}
 function menu(){
  clearInterval(tick);S={total:0,i:0};hud();DD=0;document.body.className="menu";
  var n=dayNo(),op=pick(mb(hash("kd"+dayKey()))).q;
- $("view").innerHTML='<h1 class="ttl">KRILLION<br>DIVE</h1><div class="sub">THE DAILY DIVE</div><div class="hint">7 prompts · 25 seconds each · rarer answers sink deeper</div><button class="btn" id="a">&#9660; BEGIN DESCENT &#9660;</button><div class="meta">DIVE #'+n+' · BEST '+best.daily+' M</div><button class="btn alt" id="b">UNLIMITED &#8734; · BEST '+best.unlimited+' M</button>';
+ $("view").innerHTML='<h1 class="ttl">KRILLION<br>DIVE</h1><div class="sub" style="color:#fff">THE DAILY DIVE</div><div class="hint" style="color:#fff">7 prompts · 25 seconds each · rarer answers sink deeper</div><button class="btn" id="a">▼ BEGIN DESCENT ▼</button><div class="meta">DIVE #'+n+' · BEST '+best.daily+' M</div><button class="btn alt" id="b">UNLIMITED ∞ · BEST '+best.unlimited+' M</button>';
  $("a").onclick=function(){go("daily")};
  $("b").onclick=function(){go("unlimited")};startCD();
 }
@@ -244,7 +244,7 @@ $("hm").onclick=menu;
 function go(mode){clearInterval(mt);document.body.className="";S={mode:mode,i:0,total:0,log:[],ds:[],used:[],R:Math.random};round()}
 function round(){
  var d=pick(S.R),n=3;S.ds&&S.ds.push(d);hud();prog(S.i);
- $("view").innerHTML='<div class="px pn"><div class="lb">PROMPT '+(S.i+1)+' OF 7</div><div class="q">'+d.q+'</div><div class="tg">&#9660; rarer answers sink deeper &#9660;</div></div><div id="lo"><div class="px st">descending · the clock starts in <b id="n">3</b></div></div>';
+ $("view").innerHTML='<div class="px pn"><div class="lb">PROMPT '+(S.i+1)+' OF 7</div><div class="q">'+d.q+'</div><div class="tg">▼ rarer answers sink deeper ▼</div></div><div id="lo"><div class="px st">descending · the clock starts in <b id="n">3</b></div></div>';
  clearInterval(tick);tick=setInterval(function(){n--;if(n<=0){clearInterval(tick);begin()}else $("n").textContent=n},1000);
  function begin(){
   $("lo").innerHTML='<div class="px tw"><div class="tm"><i id="tb"></i></div><input id="ans" name="ax9" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="type your answer" aria-label="Your answer"><div class="tg" id="msg" style="min-height:22px;margin:12px 0"></div><button class="btn sm" id="lock">SUBMIT</button></div>';
@@ -285,6 +285,7 @@ function end(){
  hud();prog(0,1);var ds=S.ds;if(!ds||ds.length<ROUNDS){var RR=mb(hash("kd"+dayKey()));ds=[];for(var j=0;j<ROUNDS;j++)ds.push(pick(RR))}var graph=bell(S.total,ds),k=S.mode,t=S.total,nb=!S.done&&t>best[k];
  if(!S.done){if(nb){best[k]=t;try{localStorage.setItem("kd-best2",JSON.stringify(best))}catch(e){}}if(k=="daily")try{localStorage.setItem("kd-day-"+dayKey(),JSON.stringify({t:t,l:S.log}))}catch(e){}}
  var grid=S.log.map(function(x){return x>=1000?"\u{1F7E3}":x>=850?"\u{1F535}":x>=600?"\u{1F7E2}":x>=300?"\u{1F7E1}":x>0?"\u{1F7E0}":"\u26AB"}).join("");
+join("");
  $("view").innerHTML='<div class="px pn"><div class="lb">'+(k=="daily"?"DAILY DIVE "+dayKey():"UNLIMITED DIVE")+'</div><div class="big">'+t.toLocaleString()+'m</div><div class="tg" style="margin-top:8px">'+zone(t).toUpperCase()+'</div><div class="row">'+S.log.map(function(x){return"<span>"+x+"</span>"}).join("")+'</div><div class="q" style="font-size:28px">'+grid+'</div>'+graph+'<div class="tg">'+(nb?"NEW PERSONAL BEST":S.done?"ONE SCORED DAILY DIVE PER DAY":"BEST "+best[k]+" M")+'</div>'+(k=="daily"?'<div class="tg" id="cd" style="margin-top:10px"></div>':'')+'<button class="btn sm" id="ag" style="margin-top:14px">'+(k=="daily"?"PLAY UNLIMITED":"DIVE AGAIN")+'</button><button class="btn alt" id="sh">COPY RESULT</button><button class="btn alt" id="mn">MENU</button></div>';
  $("ag").onclick=function(){go("unlimited")};$("mn").onclick=menu;if(k=="daily")startCD();
  $("sh").onclick=function(){var x="krillion dive "+(k=="daily"?dayKey():"unlimited")+": "+t+" m\n"+grid;try{navigator.clipboard.writeText(x).then(function(){$("sh").textContent="COPIED"},function(){$("sh").textContent="COPY NOT ALLOWED HERE"})}catch(e){$("sh").textContent="COPY NOT ALLOWED HERE"}}
